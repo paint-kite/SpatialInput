@@ -14,12 +14,12 @@ MIN_FILTER, MAX_FILTER = 0, 5
 @dataclass(frozen=True)
 class MotionProfile:
     mode: str = "m2"
-    degrees: int = 36
+    degrees: float = 36
     invert_y: bool = False
     filter_level: int = 3
 
     def __post_init__(self):
-        if (self.mode != "m2" or type(self.invert_y) is not bool or type(self.degrees) is not int
+        if (self.mode != "m2" or type(self.invert_y) is not bool or type(self.degrees) not in (int, float)
                 or type(self.filter_level) is not int or not MIN_FILTER <= self.filter_level <= MAX_FILTER
                 or not MIN_SPAN <= self.degrees <= MAX_SPAN):
             raise ValueError("Invalid wrist settings")

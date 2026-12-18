@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from cursor_motion import Cursor
 from keyboard_feedback import KeyFeedback, available
 from keyboard_layout import (BIND_PAGES, DEFAULT, EXTRA_KEYS, FIELD_RECT, MENU_X, PANEL_TOP, SCALE,
-                             SETTING_ROWS, SIDE_RECT, SIDE_X, SIZE, STRIP, WIDTH, filter_level_at)
+                             SETTING_ROWS, SIDE_RECT, SIDE_X, SIZE, SLIDER_FIELDS, STRIP, WIDTH, slider_value)
 from keyboard_menu import OptionMenu
 from keyboard_model import IME_NUMBERS, KeyboardModel
 from keyboard_position import Placement
@@ -26,6 +26,7 @@ def _strip_token(token):
 
 @dataclass
 class FilterDrag:
+    token: str
     hand: str
     device: int | str
     ray: bool
@@ -46,7 +47,7 @@ class DualInput:
         self._hand_prediction = {}
         self._repeat_context = None
         self._ray_buttons = {}
-        self.filter_drag = self._filter_level = None
+        self.filter_drag = self._slider_preview = None
         self.desktop_switch = None
         self.side = None
         self.menu = None
@@ -67,7 +68,7 @@ class DualInput:
 
     def cancel_gestures(self):
         """Discard deferred taps without releasing a held grip or rearming triggers."""
-        self.filter_drag = self._filter_level = None
+        self.filter_drag = self._slider_preview = None
         self.space.cancel()
         self.placement.cancel()
         self.key_repeat.cancel()
@@ -145,13 +146,16 @@ class DualInput:
     def panel_motion(self):
         """Preview the setting without changing wrist response or saving mid-drag."""
         motion = self.settings.motion
-        return motion if self._filter_level is None else replace(motion, filter_level=self._filter_level)
+        if self._slider_preview is None:
+            return motion
+        token, value = self._slider_preview
+        return replace(motion, **{SLIDER_FIELDS[token]: value})
 
     def _slide_filter(self, t, heading, hands, controller):
         drag = self.filter_drag
         sample = hands.get(drag.hand)
         cursor = self.cursors[drag.hand]
-        key = self.layout.settings["FILTER"]
+        key = self.layout.settings[drag.token]
         down = None
         if (heading is not None and 0 < t - drag.last < .15 and sample is not None
                 and sample["device"] == drag.device and self.side == "settings"):
@@ -164,16 +168,16 @@ class DualInput:
             elif cursor.owner == drag.hand or (sample["trigger"] is False and sample["grip"] is False):
                 down, x = sample["trigger"], cursor.x
         if down is None:
-            self.filter_drag = self._filter_level = None
+            self.filter_drag = self._slider_preview = None
             self.feedback.clear()
             return []
         self.feedback.update(t, {drag.hand: key}, set(), controller=controller)
         if not down:
             # Use the last held point, ignoring any release-frame recoil.
             self.filter_drag = None
-            return ["FILTER"]
+            return [drag.token]
         drag.last = t
-        self._filter_level = filter_level_at(key, x)
+        self._slider_preview = key.token, slider_value(key, x)
         return []
 
     def pause_input(self):
@@ -243,7 +247,7 @@ class DualInput:
         if heading is None or not hands:
             self.key_repeat.cancel()
         if not self.filter_drag:
-            self._filter_level = None
+            self._slider_preview = None
         start_filter = None
         selected, hovered = {}, {}
         pressed = set()
@@ -304,8 +308,8 @@ class DualInput:
                         ray_press = (down and previous_ray is not None and previous_ray[:2] == (device, False)
                                      and 0 < t - previous_ray[2] < .15)
                     if ray_press:
-                        if key and key.token == "FILTER":
-                            start_filter = hand, True, x
+                        if key and key.token in SLIDER_FIELDS:
+                            start_filter = key.token, hand, True, x
                         else:
                             self.placement.press(hand, hands[hand], t, key.token if key else None)
             elif sample and hands[hand]["grip"] and (cursor.owner == hand or clicked):
@@ -316,8 +320,8 @@ class DualInput:
                 if (hands[hand]["grip"] and hands[hand]["trigger"] and key.token != "SPACE"):
                     held_keys[hand] = (hands[hand]["device"], key.token, clicked)
             if clicked and hands[hand]["grip"] and key:
-                if key.token == "FILTER":
-                    start_filter = hand, False, cursor.x
+                if key.token in SLIDER_FIELDS:
+                    start_filter = key.token, hand, False, cursor.x
                 elif key.token == "SPACE" and not composing:
                     if not self.space.hand:
                         self.space.begin(hand, t, hands[hand])
@@ -329,11 +333,11 @@ class DualInput:
         if self.filter_drag:
             return self._slide_filter(t, heading, hands, controller)
         if start_filter:
-            hand, ray, x = start_filter
+            token, hand, ray, x = start_filter
             self.set_menu(None)
-            key = self.layout.settings["FILTER"]
-            self.filter_drag = FilterDrag(hand, hands[hand]["device"], ray, t)
-            self._filter_level = filter_level_at(key, x)
+            key = self.layout.settings[token]
+            self.filter_drag = FilterDrag(token, hand, hands[hand]["device"], ray, t)
+            self._slider_preview = key.token, slider_value(key, x)
             self.feedback.update(t, {hand: key}, {hand}, controller=controller)
             return []
         if captured or self.space.active:

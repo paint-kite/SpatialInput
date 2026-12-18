@@ -11,10 +11,11 @@ from panel_fonts import CHINESE, FONT_PATH, label_font
 from keyboard_layout import (BIND_PAGE_ROWS, BIND_PAGE_TABS, BIND_PAGES, DEFAULT, EXTRA_KEYS,
                              FIELD_RECT, HEADER, Key, MAX_OPTIONS, MENU_SIZE, MENU_X,
                              PANEL_TOP, SETTING_ROWS, SIDE_INSET, SIDE_SIZE, SIDE_X, SIZE, STRIP_END,
-                             TOOL_HEIGHT, close_key, filter_ticks, ime_strip, option_keys)
+                             TOOL_HEIGHT, close_key, filter_ticks, ime_strip, option_keys, sensitivity_track)
 from keyboard_menu import setting_choices
 from keyboard_model import DIRECTIONS, character
 from paired_keys import PAIRS
+from motion_profile import MIN_SPAN, MAX_SPAN
 from vrchat_input import CHATBOX_LIMIT
 from windows_ime_candidates import CandidateGlyph
 
@@ -577,12 +578,22 @@ def extension(theme, model, motion, mode="desktop", desktop_switch=None, *, side
 
     span = "跨度" if CHINESE else "Span"
     _caption(d, _label(theme, "MORE"), SIDE_INSET+23, 28, 21, 118, c["text"], anchor="lm")
-    _caption(d, f"{span}  {motion.degrees}°", image.width-23, 28, 17, 116, c["muted"], anchor="rm")
+    _caption(d, f"{span}  {motion.degrees:g}°", image.width-23, 28, 17, 116, c["muted"], anchor="rm")
     for token, key in keys.items():
         relative = _side_key(key)
         l, t, r, b = relative.rect
         x, y = relative.center
         if token in SETTING_ROWS or (token == "MODE_ACTION" and mode == "vrchat"):
+            if token == "SENSITIVITY":
+                d.rounded_rectangle(relative.rect, theme.style["radius"], c["field"], c["line"])
+                _caption(d, "灵敏度" if CHINESE else "Span", l+12, y, 17, 68, c["text"], anchor="lm")
+                start, stop = sensitivity_track(relative)
+                knob = start + (stop - start) * (motion.degrees - MIN_SPAN) / (MAX_SPAN - MIN_SPAN)
+                d.line((start, y, stop, y), c["line"], 3)
+                d.line((start, y, knob, y), c["accent"], 3)
+                d.ellipse((knob-7, y-7, knob+7, y+7), fill=c["accent"])
+                _caption(d, f"{motion.degrees:g}°", r-10, y, 16, 43, c["text"], anchor="rm")
+                continue
             if token == "FILTER":
                 d.rounded_rectangle(relative.rect, theme.style["radius"], c["field"], c["line"])
                 _caption(d, _setting_title(theme, token), l+12, y, 17, 62, c["text"], anchor="lm")

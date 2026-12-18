@@ -6,7 +6,7 @@ from time import monotonic
 from chat_editor import Reading
 from controller_bindings import Bindings
 from draft_editor import DraftEditor
-from keyboard_layout import BIND_PAGES, BIND_PAGE_TABS, SETTING_ROWS
+from keyboard_layout import BIND_PAGES, BIND_PAGE_TABS, SETTING_ROWS, SLIDER_FIELDS
 from keyboard_model import DIRECTIONS, IME_NUMBERS, inline_reading
 from paired_keys import PAIRS
 from typing_session import VRCHAT_SCENE_APP
@@ -348,7 +348,7 @@ class KeyboardActions:
             elif setting in self.controls.layout.side_keys(self.controls.side, target.kind):
                 if setting in _PAGES:
                     self.controls.set_side(_PAGES[setting])
-                elif setting == "FILTER":
+                elif setting in SLIDER_FIELDS:
                     # The slider previews while held and emits one action on release.
                     profile = self.controls.panel_motion
                     if self.controls.menu:

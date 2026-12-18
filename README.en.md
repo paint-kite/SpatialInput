@@ -19,7 +19,7 @@ Our goal is to make everyday desktop interaction and text input in VR feel more 
 - **Windows input methods** — text preview and system candidate suggestions, with existing support for Microsoft Pinyin, Sogou Pinyin, and Baidu IME.
 - **Two keyboard layouts** — standard QWERTY and an experimental 13-key layout with paired letters, spelling suggestions, and manual correction.
 - **VRChat Chatbox** — message sending through local OSC, draft mode, and a typing indicator.
-- **Customizable controls** — wrist span, smoothing, vertical direction, predictive key targeting, scroll behavior, and controller bindings.
+- **Customizable controls** — continuous wrist sensitivity slider, smoothing, vertical direction, predictive key targeting, scroll behavior, and controller bindings.
 
 ## Requirements and compatibility
 
@@ -91,7 +91,7 @@ flowchart TD
 
 ### Motion and input model
 
-When the move button is held, the controller's orientation establishes a reference for subsequent relative rotation. Given a wrist span θ and a panel or primary display width W, the base cursor gain is `W / radians(θ)`. The default wrist span is 36°, with a configurable range of 12°–90°. Dynamic velocity gain and time-based smoothing further shape the motion, while recent movement history helps compensate for unintended controller movement during trigger presses.
+When the move button is held, the controller's orientation establishes a reference for subsequent relative rotation. Given a wrist span θ and a panel or primary display width W, the base cursor gain is `W / radians(θ)`. The sensitivity slider in the keyboard settings supports fractional angles from 12° to 90°, with a default of 36°. Smaller angles produce more sensitive cursor motion. The keyboard and touchpad share this setting, previewing changes while dragging and applying and saving them on release. Dynamic velocity gain and time-based smoothing further shape the motion, while recent movement history helps compensate for unintended controller movement during trigger presses.
 
 Input frames carry monotonic timestamps. The runtime handles tracking loss, focus changes, and tracking-origin resets. The keyboard and touchpad share the motion calculation. Windows UI Automation is used to identify editable fields and read text state, while Win32 SendInput performs keyboard and mouse output. Paired-key spelling inference uses a local lexicon and compact Pinyin N-gram data.
 

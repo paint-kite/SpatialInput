@@ -7,6 +7,7 @@ from pathlib import Path
 from math import isfinite
 from string import ascii_lowercase
 from PIL import ImageColor
+from motion_profile import MIN_SPAN, MAX_SPAN
 
 SIZE = (1100, 520)
 WIDTH = 0.78
@@ -27,7 +28,8 @@ LAYOUTS = ("qwerty", "paired")
 HANDS = ("left", "right")
 STRIP = ("CODE", "PREV", "PICK0", "PICK1", "PICK2", "PICK3", "NEXT", "CLEAR")
 STRIP_END = 736
-SETTING_ROWS = ("LAYOUT", "INVERT_Y", "SCROLL", "FILTER", "PREDICT", "HISTORY")
+SETTING_ROWS = ("LAYOUT", "INVERT_Y", "SCROLL", "SENSITIVITY", "FILTER", "PREDICT", "HISTORY")
+SLIDER_FIELDS = {"FILTER": "filter_level", "SENSITIVITY": "degrees"}
 BIND_PAGES = ("bind_keys", "bind_scroll", "bind_shortcuts")
 BIND_PAGE_TABS = ("BIND_KEYS", "BIND_SCROLL", "BIND_SHORTCUTS")
 BIND_PAGE_ROWS = {
@@ -91,6 +93,21 @@ def filter_level_at(key, x):
     """Map a panel x coordinate to the nearest clamped filter level."""
     ticks = filter_ticks(key)
     return min(range(6), key=lambda level: abs(x - ticks[level]))
+
+
+def sensitivity_track(key):
+    left, _, right, _ = key.rect
+    return left + 84, right - 55
+
+
+def sensitivity_at(key, x):
+    start, stop = sensitivity_track(key)
+    fraction = min(1., max(0., (x - start) / (stop - start)))
+    return round(MIN_SPAN + fraction * (MAX_SPAN - MIN_SPAN), 1)
+
+
+def slider_value(key, x):
+    return filter_level_at(key, x) if key.token == "FILTER" else sensitivity_at(key, x)
 
 
 def _candidate_keys(count, *, system):
@@ -181,9 +198,9 @@ class Layout:
         for name in SETTING_ROWS:
             if name == unused:
                 continue
-            y = PANEL_TOP + 51 + len(self.settings) * 50
-            self.settings[name] = Key(name, (left, y, right, y + 44))
-        self.settings["BIND_OPEN"] = Key("BIND_OPEN", (left, PANEL_TOP + 301, right, PANEL_TOP + 345))
+            y = PANEL_TOP + 49 + len(self.settings) * 45
+            self.settings[name] = Key(name, (left, y, right, y + 40))
+        self.settings["BIND_OPEN"] = Key("BIND_OPEN", (left, PANEL_TOP + 322, right, PANEL_TOP + 366))
         self._mode_settings = dict(self.settings)
         self._mode_settings["MODE_ACTION"] = Key("MODE_ACTION", (left, PANEL_TOP + 374, right, PANEL_TOP + 428))
         self.binding_pages = {}
