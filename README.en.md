@@ -12,6 +12,13 @@ Traditional VR ray interaction requires you to aim your controller at a target. 
 
 Our goal is to make everyday desktop interaction and text input in VR feel more natural and comfortable during extended sessions.
 
+## In development
+
+- **Glide typing:** We’re refining how the keyboard recognizes a continuous swipe across letters, with a focus on accuracy and responsiveness at low frame rates.
+- **Hand-tracking controls:** A future update is planned to add interactions designed for optical hand tracking, starting with palm touch controls so players can reply in VR without picking up a controller.
+
+The current preview is controller-only. These features are not included in this build.
+
 ## Features
 
 - **Spatial keyboard** — independent cursors for both hands, key highlighting, haptic and audio feedback, key repeat, and a movable keyboard with persistent positioning.
