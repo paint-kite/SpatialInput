@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "colors": {
+    "background": "#24272ef5", "field": "#2c3038", "line": "#424650",
+    "key": "#363b44", "border": "#4a4f58", "text": "#f1f3f6",
+    "muted": "#b1b8c4", "accent": "#87a9ed", "active": "#3b5480",
+    "highlight": "#0e131d", "left": "#90b8ff", "right": "#e4eaf5"
+  },
+  "style": { "radius": 14, "gap": 8, "letter": 33, "label": 21, "title": 27 },
+  "toolbar": {
+    "MORE": [758, 6, 922, 57],
+    "HIDE": [929, 6, 1093, 57]
+  },
+  "extension": [
+    ["[", "]", "/"], ["'", "\"", ":"], ["-", "_", "="], ["!", "@", "#"]
+  ],
+  "labels": {
+    "SHIFT": ["Shift", "Shift"], "CASE": ["大写", "Caps"], "SPACE": ["空格", "Space"],
+    "BACKSPACE": ["退格", "Back"], "ENTER": ["回车", "Enter"], "HIDE": ["收起", "Hide"],
+    "MORE": ["设置", "Settings"], "IME": ["输入法", "IME"],
+    "INVERT_Y": ["上下反转", "Invert Y"], "SCROLL": ["滚轮", "Scroll"],
+    "FILTER": ["滤波", "Filter"], "PREDICT": ["按键预测", "Prediction"],
+    "LEFT": ["←","←"], "RIGHT": ["→","→"], "UP": ["↑","↑"], "DOWN": ["↓","↓"],
+    "PREV": ["‹","‹"], "NEXT": ["›","›"], "CLEAR": ["清空","Clear"],
+    "qwerty": ["全键盘","QWERTY"], "paired": ["13 键","13-key"],
+    "vertical": ["直拨","Linear"], "circular": ["转盘","Dial"]
+  },
+  "layouts": {
+    "qwerty": {
+      "home": ["f","j"],
+      "rows": [
+        [20, 96, 1080, 152, ["1","2","3","4","5","6","7","8","9","0"]],
+        [20, 160, 1080, 239, ["q","w","e","r","t","y","u","i","o","p",["BACKSPACE",1.48]]],
+        [59, 247, 1080, 326, ["a","s","d","f","g","h","j","k","l",["ENTER",2.11]]],
+        [20, 334, 1080, 413, [["SHIFT",1.51],"z","x","c","v","b","n","m",",",".","?"]],
+        [20, 421, 1080, 500, [["IME",1.35],["CASE",1.27],["SPACE",5.2],"LEFT","RIGHT"]]
+      ]
+    },
+    "paired": {
+      "home": ["df","jk"],
+      "rows": [
+        [20, 96, 1080, 148, ["1","2","3","4","5","6","7","8","9","0"]],
+        [20, 156, 1080, 239, ["qw","er","ty","ui","op"]],
+        [82, 247, 1018, 327, ["as","df","gh","jk"]],
+        [82, 335, 1018, 415, ["zx","cv","bn","ml"]],
+        [20, 423, 1080, 500, ["IME","SHIFT","CASE","LEFT","RIGHT",["SPACE",2.8],"BACKSPACE","ENTER"]]
+      ]
+    }
+  }
+}

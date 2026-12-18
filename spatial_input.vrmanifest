@@ -1,0 +1,15 @@
+{
+  "source": "builtin",
+  "applications": [
+    {
+      "app_key": "spatial.input.controller",
+      "launch_type": "url",
+      "url": "steam://launch/",
+      "is_dashboard_overlay": false,
+      "action_manifest_path": "actions.json",
+      "strings": {
+        "en_us": { "name": "VR Spatial Input Controller" }
+      }
+    }
+  ]
+}

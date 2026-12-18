@@ -1,0 +1,236 @@
+{
+  "app_key": "spatial.input.controller",
+  "controller_type": "oculus_touch",
+  "name": "Touch thumbsticks",
+  "description": "Read horizontal and vertical thumbstick position",
+  "bindings": {
+    "/actions/controller": {
+      "sources": [
+        {
+          "path": "/user/hand/left/input/grip",
+          "mode": "button",
+          "inputs": {
+            "click": {
+              "output": "/actions/controller/in/left_grip"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/left/input/trigger",
+          "mode": "button",
+          "inputs": {
+            "click": {
+              "output": "/actions/controller/in/left_trigger"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/grip",
+          "mode": "button",
+          "inputs": {
+            "click": {
+              "output": "/actions/controller/in/right_grip"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/trigger",
+          "mode": "button",
+          "inputs": {
+            "click": {
+              "output": "/actions/controller/in/right_trigger"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/left/input/joystick",
+          "mode": "joystick",
+          "inputs": {
+            "position": {
+              "output": "/actions/controller/in/left_stick"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/joystick",
+          "mode": "joystick",
+          "inputs": {
+            "position": {
+              "output": "/actions/controller/in/right_stick"
+            }
+          }
+        }
+      ],
+      "poses": [
+        {
+          "path": "/user/hand/left/pose/tip",
+          "output": "/actions/controller/in/left_pointer_pose"
+        },
+        {
+          "path": "/user/hand/right/pose/tip",
+          "output": "/actions/controller/in/right_pointer_pose"
+        }
+      ],
+      "haptics": [
+        {
+          "path": "/user/hand/left/output/haptic",
+          "output": "/actions/controller/out/left_haptic"
+        },
+        {
+          "path": "/user/hand/right/output/haptic",
+          "output": "/actions/controller/out/right_haptic"
+        }
+      ]
+    },
+    "/actions/shortcuts": {
+      "sources": [
+        {
+          "path": "/user/hand/left/input/joystick",
+          "mode": "joystick",
+          "inputs": {
+            "click": {
+              "output": "/actions/shortcuts/in/left_chat_click"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/joystick",
+          "mode": "joystick",
+          "inputs": {
+            "click": {
+              "output": "/actions/shortcuts/in/right_chat_click"
+            }
+          }
+        }
+      ]
+    },
+    "/actions/touchpad": {
+      "sources": [
+        {
+          "path": "/user/hand/right/input/b",
+          "mode": "button",
+          "inputs": {
+            "click": {
+              "output": "/actions/touchpad/in/right_b"
+            }
+          }
+        }
+      ]
+    },
+    "/actions/controls_touch": {
+      "sources": [
+        {
+          "path": "/user/hand/left/input/x",
+          "mode": "button",
+          "inputs": {
+            "touch": {
+              "output": "/actions/controls_touch/in/left_a_touch"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/left/input/y",
+          "mode": "button",
+          "inputs": {
+            "touch": {
+              "output": "/actions/controls_touch/in/left_b_touch"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/a",
+          "mode": "button",
+          "inputs": {
+            "touch": {
+              "output": "/actions/controls_touch/in/right_a_touch"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/b",
+          "mode": "button",
+          "inputs": {
+            "touch": {
+              "output": "/actions/controls_touch/in/right_b_touch"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/left/input/trigger",
+          "mode": "trigger",
+          "inputs": {
+            "touch": {
+              "output": "/actions/controls_touch/in/left_trigger_touch"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/trigger",
+          "mode": "trigger",
+          "inputs": {
+            "touch": {
+              "output": "/actions/controls_touch/in/right_trigger_touch"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/left/input/joystick",
+          "mode": "joystick",
+          "inputs": {
+            "touch": {
+              "output": "/actions/controls_touch/in/left_stick_touch"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/joystick",
+          "mode": "joystick",
+          "inputs": {
+            "touch": {
+              "output": "/actions/controls_touch/in/right_stick_touch"
+            }
+          }
+        }
+      ]
+    },
+    "/actions/controls_left_a": {
+      "sources": [
+        {
+          "path": "/user/hand/left/input/x",
+          "mode": "button",
+          "inputs": {
+            "click": {
+              "output": "/actions/controls_left_a/in/left_a"
+            }
+          }
+        }
+      ]
+    },
+    "/actions/controls_left_b": {
+      "sources": [
+        {
+          "path": "/user/hand/left/input/y",
+          "mode": "button",
+          "inputs": {
+            "click": {
+              "output": "/actions/controls_left_b/in/left_b"
+            }
+          }
+        }
+      ]
+    },
+    "/actions/controls_right_a": {
+      "sources": [
+        {
+          "path": "/user/hand/right/input/a",
+          "mode": "button",
+          "inputs": {
+            "click": {
+              "output": "/actions/controls_right_a/in/right_a"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

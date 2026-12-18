@@ -1,0 +1,200 @@
+{
+  "action_sets": [
+    {
+      "name": "/actions/controller",
+      "usage": "leftright"
+    },
+    {
+      "name": "/actions/shortcuts",
+      "usage": "leftright"
+    },
+    {
+      "name": "/actions/touchpad",
+      "usage": "leftright"
+    },
+    {
+      "name": "/actions/controls_touch",
+      "usage": "leftright"
+    },
+    {
+      "name": "/actions/controls_left_a",
+      "usage": "leftright"
+    },
+    {
+      "name": "/actions/controls_left_b",
+      "usage": "leftright"
+    },
+    {
+      "name": "/actions/controls_right_a",
+      "usage": "leftright"
+    }
+  ],
+  "actions": [
+    {
+      "name": "/actions/controller/in/left_stick",
+      "type": "vector2",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controller/in/right_stick",
+      "type": "vector2",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controller/in/left_pointer_pose",
+      "type": "pose",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controller/in/right_pointer_pose",
+      "type": "pose",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controller/in/left_grip",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controller/in/left_trigger",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controller/in/right_grip",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controller/in/right_trigger",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controller/out/left_haptic",
+      "type": "vibration",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controller/out/right_haptic",
+      "type": "vibration",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/shortcuts/in/left_chat_click",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/shortcuts/in/right_chat_click",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/touchpad/in/right_b",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_left_a/in/left_a",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_left_b/in/left_b",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_right_a/in/right_a",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_touch/in/left_a_touch",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_touch/in/left_b_touch",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_touch/in/right_a_touch",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_touch/in/right_b_touch",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_touch/in/left_trigger_touch",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_touch/in/right_trigger_touch",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_touch/in/left_stick_touch",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/controls_touch/in/right_stick_touch",
+      "type": "boolean",
+      "requirement": "optional"
+    }
+  ],
+  "default_bindings": [
+    {
+      "controller_type": "oculus_touch",
+      "binding_url": "binding_touch.json"
+    },
+    {
+      "controller_type": "knuckles",
+      "binding_url": "binding_index.json"
+    }
+  ],
+  "localization": [
+    {
+      "language_tag": "en_US",
+      "/actions/controller": "Spatial Input Controller",
+      "/actions/controller/in/left_stick": "Left thumbstick position",
+      "/actions/controller/in/right_stick": "Right thumbstick position",
+      "/actions/controller/in/left_pointer_pose": "Left laser pointer pose",
+      "/actions/controller/in/right_pointer_pose": "Right laser pointer pose",
+      "/actions/controller/in/left_grip": "Left cursor grip",
+      "/actions/controller/in/left_trigger": "Left cursor trigger",
+      "/actions/controller/in/right_grip": "Right cursor grip",
+      "/actions/controller/in/right_trigger": "Right cursor trigger",
+      "/actions/controller/out/left_haptic": "Left controller vibration",
+      "/actions/controller/out/right_haptic": "Right controller vibration",
+      "/actions/shortcuts": "Overlay stick clicks",
+      "/actions/shortcuts/in/left_chat_click": "Left chatbox hold",
+      "/actions/shortcuts/in/right_chat_click": "Right chatbox hold",
+      "/actions/touchpad": "Touchpad mouse buttons",
+      "/actions/touchpad/in/right_b": "Right controller B button",
+      "/actions/controls_touch": "Controller touch signals",
+      "/actions/controls_left_a": "Left A button click",
+      "/actions/controls_left_b": "Left B button click",
+      "/actions/controls_right_a": "Right A button click",
+      "/actions/controls_left_a/in/left_a": "Left A button click",
+      "/actions/controls_left_b/in/left_b": "Left B button click",
+      "/actions/controls_right_a/in/right_a": "Right A button click",
+      "/actions/controls_touch/in/left_a_touch": "Left A button touch",
+      "/actions/controls_touch/in/left_b_touch": "Left B button touch",
+      "/actions/controls_touch/in/right_a_touch": "Right A button touch",
+      "/actions/controls_touch/in/right_b_touch": "Right B button touch",
+      "/actions/controls_touch/in/left_trigger_touch": "Left trigger touch",
+      "/actions/controls_touch/in/right_trigger_touch": "Right trigger touch",
+      "/actions/controls_touch/in/left_stick_touch": "Left thumbstick touch",
+      "/actions/controls_touch/in/right_stick_touch": "Right thumbstick touch"
+    }
+  ]
+}
