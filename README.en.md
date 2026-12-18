@@ -153,4 +153,10 @@ For code or theme contributions, describe the behavior you changed, how you test
 
 ## License
 
-The project source license is pending. Third-party license texts are provided with packaged releases. Relevant upstream notices are available in [docs](docs).
+SpatialInput's published source code is licensed under the [MIT License](LICENSE). It allows use, modification, and commercial distribution with the original copyright and license notice preserved.
+
+Third-party software and data retain their respective licenses. See [Third-party notices](THIRD_PARTY_NOTICES.md) for component attribution and Pinyin data provenance. Windows releases include the project license and third-party license texts.
+
+## Acknowledgements
+
+Thanks to the developers and contributors of OpenVR, pyopenvr, Pillow, comtypes, websocket-client, jieba, and pypinyin, and to the VR community for testing and feedback.

@@ -46,9 +46,11 @@ def freeze(work):
 def include_docs(app):
     guide = (ROOT / "docs" / GUIDE).read_text(encoding="utf-8-sig")
     (app / GUIDE).write_text(guide, encoding="utf-8-sig", newline="\r\n")
+    for document in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        shutil.copyfile(ROOT / document, app / document)
     licenses = app / "licenses"
     licenses.mkdir()
-    for library in ("OpenVR", "libffi", "expat", "jieba", "pypinyin"):
+    for library in ("OpenVR", "libffi", "expat", "jieba", "pypinyin", "mpdecimal", "zlib"):
         shutil.copyfile(ROOT / "docs" / f"{library}-LICENSE.txt", licenses / f"{library}.txt")
     shutil.copyfile(Path(sys.base_prefix) / "LICENSE.txt", licenses / "Python.txt")
     for name in ("openvr", "Pillow", "comtypes", "websocket-client", "pyinstaller"):
@@ -69,6 +71,9 @@ def check_zip(archive, work):
         if any(p.endswith(("-settings.json", "keyboard-position.json", ".py", ".cmd", ".log"))
                or "/captures/" in p for p in names):
             raise ValueError("Unexpected local files in package")
+        required_notices = {f"{APP}/LICENSE", f"{APP}/THIRD_PARTY_NOTICES.md"}
+        if not required_notices <= set(names):
+            raise ValueError(f"Missing project notices: {required_notices - set(names)}")
         bundle.extractall(test)
     # Isolate the user's settings, COM cache and DLL search path during the smoke test.
     env = os.environ.copy()

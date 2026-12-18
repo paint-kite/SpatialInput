@@ -151,4 +151,10 @@ SpatialInput 目前处于早期试用阶段。不同设备、Windows 应用及�
 
 ## 许可证
 
-项目源码许可证待确定。发行包随附第三方组件许可证，相关上游声明位于 [docs](docs)。
+SpatialInput 公开源码采用 [MIT 许可证](LICENSE)，允许使用、修改及商业分发，需保留版权及许可声明。
+
+第三方软件与数据仍遵循其各自的许可证。完整依赖、拼音数据来源及归属信息见 [第三方声明](THIRD_PARTY_NOTICES.md)。Windows 发行包随附项目许可证及第三方许可文本。
+
+## 致谢
+
+感谢 OpenVR、pyopenvr、Pillow、comtypes、websocket-client、jieba 和 pypinyin 的开发者及贡献者，以及参与测试和反馈的 VR 社区。
