@@ -1,19 +1,37 @@
-# Spatial Input · 手柄空间键盘与触控板
+# SpatialInput
 
-Windows 上的 SteamVR 手柄输入原型。使用两只手柄转腕移动键盘光标或桌面鼠标，支持 Windows 输入法、13 键布局、VRChat Chatbox 和自定义按键。当前公开范围是手柄键盘、触控板及控制器输入接口。
+### 探索空间计算的全新交互方式
 
-## 使用
+戴着头显，也能自然地移动光标、操作桌面、输入文字。SpatialInput 尝试把 VR 手柄变成一块随身的触控板和一副悬浮在空间中的键盘：握住手柄、轻转手腕即可移动光标，按下扳机完成点击与输入。
 
-1. 安装 SteamVR，连接受支持的手柄。
-2. 下载 `SpatialInput-Win64.zip`，完整解压，运行 `SpatialInput.exe`。
-3. 在 XSOverlay 或 OVR Toolkit 的桌面窗口上，用同手扳机单击进入输入模式。移开射线后，握住 Grab 转腕移动鼠标，再点桌面输入框唤出键盘。
-4. 点键盘「收起」返回触控板。指向空白处双击扳机返回游戏。
+项目目前聚焦 **SteamVR 手柄输入**。我们希望让空间里的日常操作更顺手，也让键盘和触控板能在同一套操作方式中协作。
 
-默认提供 Oculus Touch 与 Valve Index 绑定。其他手柄可在 SteamVR 控制器绑定中自行配置。详细操作见 [使用说明](docs/使用说明.txt)。运行时设置保存在 `%LOCALAPPDATA%\SpatialInput`。
+## 目前可以做什么
 
-## 源码运行与构建
+- **空间键盘**：双手光标、按键高亮、声音与震动反馈、长按连发，以及可拖动并保存的位置。
+- **桌面触控板**：转腕移动鼠标，支持点击、拖动、滚动和摇杆轻触后的惯性翻页。
+- **中文输入**：跟随 Windows 输入法显示拼音与候选词，支持微软拼音、搜狗拼音和百度输入法的现有适配。
+- **不同输入布局**：标准全键盘与可选的 13 键双字母布局，后者仍在持续改进。
+- **VRChat Chatbox**：通过本机 OSC 发送消息，也可切换为草稿确认模式。
+- **个人手感设置**：调整滤波、上下方向、滚动方式和手柄快捷键。
 
-Windows x64、Python 3.12：
+键盘与触控板使用同一套手柄输入帧接口。这里公开的是手柄操作核心；手追、手套实验，以及独立桌面和腕带 Overlay 尚未纳入此版本。
+
+## 开始使用
+
+当前版本面向 **Windows 64 位 + SteamVR**，附带 Oculus Touch 与 Valve Index 手柄绑定。
+
+1. 启动 SteamVR，连接头显和手柄。
+2. 下载 `SpatialInput-Win64.zip`，完整解压后运行 `SpatialInput.exe`。请保留旁边的 `_internal` 文件夹。
+3. 打开 XSOverlay 或 OVR Toolkit 的桌面窗口，射线指向窗口后用同手扳机单击，进入输入模式。
+4. 移开射线，握住 Grab 并转动手腕操作鼠标；点击桌面输入框即可唤出空间键盘。
+5. 点键盘上的「收起」返回触控板。指向空白处双击扳机返回游戏模式。
+
+第一次启动时默认处于游戏模式，键盘不会立即出现。详细操作、键位与输入法说明见 [使用说明](docs/使用说明.txt)。个人设置保存在 `%LOCALAPPDATA%\SpatialInput`。
+
+## 从源码运行
+
+需要 Windows 64 位和 Python 3.12：
 
 ```powershell
 python -m venv .venv
@@ -22,17 +40,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe spatial_keyboard.py
 ```
 
-源码入口为 `spatial_keyboard.py`。发布 ZIP 使用 `tools/package_controller.py`，构建环境另需 PyInstaller。打包脚本在隔离的临时目录解压并执行自检。
+发行包由 [打包脚本](tools/package_controller.py)构建；构建环境还需要 PyInstaller。脚本会在临时目录解压发行包并运行离线启动自检。
 
-## 模块边界
+手柄输入接口位于 [`spatial_input.py`](spatial_input.py)，SteamVR 适配位于 [`steamvr_frames.py`](steamvr_frames.py)。键盘、触控板和焦点路由分别由 `keyboard_input.py`、`desktop_mouse.py` 与 `overlay_routing.py` 实现。`keyboard_overlay.py` 仅负责键盘自身的显示。
 
-- `spatial_input.py` 定义手柄输入帧和输入提供者接口。`steamvr_frames.py` 将 SteamVR 手柄采样映射为该接口。
-- `keyboard_input.py`、`keyboard_model.py`、`keyboard_panel.py` 处理键盘命中、文本状态和显示。
-- `desktop_mouse.py`、`desktop_input.py` 负责 Windows 鼠标与文本输出。
-- `overlay_routing.py` 处理桌面输入焦点。`keyboard_overlay.py` 只绘制键盘本身。
+## 项目状态与许可
 
-这是手柄版源码。手追、手套实验和独立桌面／腕带 Overlay 不在此分支。当前版本仍需头显中的设备与应用兼容性复核。
+SpatialInput 仍处于试用阶段。不同手柄、桌面应用和 VR 场景的兼容性需要继续验证；13 键布局和输入手感也会继续调整。
 
-## 许可与第三方声明
-
-项目代码许可证尚待确定。第三方发行声明随 ZIP 的 `licenses` 目录提供；源码中的上游许可文本位于 `docs`。确定项目许可证前请勿把本分支设为公开仓库。
+项目代码许可证尚未确定，因此此分支目前不应作为公开开源仓库发布。发行包所含第三方组件的许可文本在 `licenses` 目录，源码中的相关文本位于 [`docs`](docs)。
