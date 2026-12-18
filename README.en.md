@@ -12,6 +12,9 @@ Traditional VR ray interaction requires you to aim your controller at a target. 
 
 Our goal is to make everyday desktop interaction and text input in VR feel more natural and comfortable during extended sessions.
 
+> [!IMPORTANT]
+> **Windows administrator windows: prefer running the target app without elevation.** Windows blocks a non-elevated SpatialInput process from sending keyboard and mouse input to elevated windows. Close the target app and reopen it normally if possible. Only if the target must run as administrator, exit SpatialInput, then right-click `SpatialInput.exe` and select **Run as administrator**. Close it when finished and launch it normally next time.
+
 ## In development
 
 - **Glide typing:** We’re refining how the keyboard recognizes a continuous swipe across letters, with a focus on accuracy and responsiveness at low frame rates.
